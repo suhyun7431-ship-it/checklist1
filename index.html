@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="나는 지금 어느 단계에 있을까요 — 자기점검 체크리스트">
+<meta property="og:description" content="고혈압·당뇨·고지혈증 약 복용 중이라면, 지금 내 보험 준비 상태를 확인해보세요.">
+<title>자기점검 체크리스트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --bg:#f5f2eb;
+  --surface:#ffffff;
+  --surface2:#f0ede6;
+  --border:#e2ddd5;
+  --border2:#ccc9c0;
+  --text:#1c1c1a;
+  --text2:#5f5e5a;
+  --text3:#a8a69f;
+  --coral-bg:#FAECE7;--coral:#712B13;
+  --blue-bg:#E6F1FB;--blue:#0C447C;
+  --amber-bg:#FAEEDA;--amber:#633806;
+  --green-bg:#e1f5ee;--green:#085041;
+  --warn-bg:#fef9ec;--warn:#92600a;
+  --danger-bg:#fef2f2;--danger:#991b1b;
+}
+
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--bg);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:32px 16px 60px;
+}
+
+.wrap{width:100%;max-width:520px}
+
+/* 헤더 */
+.header{
+  background:var(--text);
+  border-radius:20px 20px 0 0;
+  padding:32px 28px 28px;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;
+  top:-50px;right:-50px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.04);
+}
+.eyebrow{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.16em;
+  color:#666;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.h-title{
+  font-family:'Noto Serif KR',serif;
+  font-size:22px;font-weight:700;
+  color:#faf8f4;
+  line-height:1.45;
+  margin-bottom:8px;
+}
+.h-sub{
+  font-size:12.5px;color:#888;
+  line-height:1.6;font-weight:300;
+}
+
+/* 바디 */
+.body{
+  background:var(--surface);
+  padding:24px 24px 28px;
+}
+
+.section-label{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.12em;
+  color:var(--text3);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+/* 진행바 */
+.progress-wrap{margin-bottom:20px}
+.progress-track{
+  height:3px;
+  background:var(--border);
+  border-radius:2px;
+  overflow:hidden;
+  margin-bottom:6px;
+}
+.progress-bar{
+  height:100%;
+  background:var(--text);
+  border-radius:2px;
+  width:0%;
+  transition:width .35s ease;
+}
+.progress-label{
+  font-size:11px;color:var(--text3);
+  display:flex;justify-content:space-between;
+}
+.progress-label b{color:var(--text);font-weight:500}
+
+/* 체크 항목 */
+.ck-list{margin-bottom:24px}
+.ck-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:13px 14px;
+  border-radius:10px;
+  border:0.5px solid var(--border);
+  background:var(--surface);
+  cursor:pointer;
+  transition:border-color .15s,background .15s,transform .1s;
+  margin-bottom:8px;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.ck-item:active{transform:scale(0.99)}
+.ck-item.on{
+  border-color:var(--text);
+  background:var(--surface2);
+}
+.ck-box{
+  width:20px;height:20px;min-width:20px;
+  border-radius:6px;
+  border:1.5px solid var(--border2);
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s,border-color .15s;
+  margin-top:1px;flex-shrink:0;
+}
+.ck-item.on .ck-box{
+  background:var(--text);
+  border-color:var(--text);
+}
+.ck-chk{display:none;width:11px;height:11px}
+.ck-item.on .ck-chk{display:block}
+.ck-content{}
+.ck-label{font-size:13.5px;color:var(--text);line-height:1.5;font-weight:400}
+.ck-meta{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* 구분선 */
+.divider{height:0.5px;background:var(--border);margin:0 0 22px}
+
+/* 결과 */
+.result-box{
+  border-radius:12px;
+  border:0.5px solid var(--border);
+  padding:18px 18px 16px;
+  display:none;
+  transition:all .2s;
+}
+.result-box.show{display:block}
+.result-eyebrow{
+  font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:8px;
+}
+.result-title{
+  font-size:15px;font-weight:500;
+  line-height:1.45;margin-bottom:6px;
+}
+.result-desc{
+  font-size:13px;color:var(--text2);
+  line-height:1.7;margin-bottom:14px;
+}
+.result-action{
+  display:inline-block;
+  font-size:12px;font-weight:500;
+  color:var(--text);
+  border-bottom:1px solid var(--border2);
+  padding-bottom:1px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+/* 상태별 색상 */
+.r-normal{background:#fafaf8;border-color:var(--border)}
+.r-good{background:var(--green-bg);border-color:#9fe1cb}
+.r-warn{background:var(--warn-bg);border-color:#f9d06a}
+.r-danger{background:var(--danger-bg);border-color:#fca5a5}
+
+.rt-normal{color:var(--text)}
+.rt-good{color:var(--green)}
+.rt-warn{color:var(--warn)}
+.rt-danger{color:var(--danger)}
+
+/* 리셋 버튼 */
+.reset-btn{
+  display:block;width:100%;
+  margin-top:16px;padding:11px;
+  border-radius:10px;
+  border:0.5px solid var(--border);
+  background:transparent;
+  font-size:13px;color:var(--text3);
+  font-family:'Noto Sans KR',sans-serif;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.reset-btn:hover{background:var(--surface2);color:var(--text2)}
+
+/* 푸터 */
+.footer{
+  background:var(--surface2);
+  border-radius:0 0 20px 20px;
+  padding:16px 24px;
+  border-top:0.5px solid var(--border);
+}
+.footer-note{
+  font-size:11px;color:var(--text3);
+  line-height:1.65;font-weight:300;
+}
+
+/* 블로그 링크 배너 */
+.blog-banner{
+  margin-top:16px;
+  background:var(--surface);
+  border-radius:12px;
+  border:0.5px solid var(--border);
+  padding:14px 18px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  text-decoration:none;
+}
+.blog-banner-text{
+  font-size:12px;color:var(--text2);line-height:1.5;
+}
+.blog-banner-text b{
+  display:block;font-size:13px;
+  color:var(--text);font-weight:500;margin-bottom:2px;
+}
+.blog-banner-arrow{
+  font-size:16px;color:var(--text3);flex-shrink:0;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <p class="eyebrow">Self check</p>
+    <h1 class="h-title">나는 지금<br>어느 단계에 있을까요</h1>
+    <p class="h-sub">해당되는 항목을 눌러 체크해보세요</p>
+  </div>
+
+  <div class="body">
+    <p class="section-label">체크 항목</p>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-bar" id="pbar"></div>
+      </div>
+      <div class="progress-label">
+        <span>선택됨 <b id="pcnt">0</b> / 5</span>
+        <span id="plabel">항목을 선택해주세요</span>
+      </div>
+    </div>
+
+    <div class="ck-list" id="ck-list"></div>
+
+    <div class="divider"></div>
+
+    <div class="result-box" id="result-box">
+      <p class="result-eyebrow">결과</p>
+      <p class="result-title" id="r-title"></p>
+      <p class="result-desc" id="r-desc"></p>
+      <a class="result-action" id="r-action" href="#" target="_blank"></a>
+    </div>
+
+    <button class="reset-btn" id="reset-btn" onclick="resetAll()" style="display:none">
+      다시 체크하기
+    </button>
+  </div>
+
+  <div class="footer">
+    <p class="footer-note">
+      * 이 체크리스트는 상황 파악을 위한 참고용입니다.<br>
+      실제 가입 가능 여부는 개인 건강 상태와 보험사 기준에 따라 다릅니다.
+    </p>
+  </div>
+
+</div>
+
+<script>
+const items = [
+  { t:"혈압·혈당·콜레스테롤 수치에 빨간 표시가 있다", m:"건강검진 결과지 기준" },
+  { t:"고혈압·당뇨·고지혈증 약을 복용 중이다",       m:"복용 기간·종류 무관" },
+  { t:"가족 또는 주변에서 관련 합병증을 본 적 있다", m:"직접 목격 또는 간병 경험" },
+  { t:"건강검진에서 경계 수치 주의를 들은 적 있다",  m:"최근 3년 이내" },
+  { t:"현재 보험이 합병증 보장을 포함하는지 모른다", m:"약관 미확인 포함" }
+];
+
+const results = [
+  { cls:"r-normal", tcls:"rt-normal",
+    title:"해당 없음",
+    desc:"지금은 괜찮더라도, 수치 변화가 생기는 시점에 미리 파악해두면 선택지가 넓어집니다.",
+    action:"글 전체 읽어보기 →" },
+  { cls:"r-good", tcls:"rt-good",
+    title:"1개 해당 — 미리 확인해두면 좋습니다",
+    desc:"현재 조건이 유리할 때 가입 가능한 구조를 파악해두면 나중에 선택지가 넓어집니다.",
+    action:"어떤 구조를 봐야 하는지 확인하기 →" },
+  { cls:"r-good", tcls:"rt-good",
+    title:"2개 해당 — 슬슬 확인이 필요합니다",
+    desc:"수치나 복용 약 기준에 따라 가입 조건이 달라집니다. 지금 상태에서 가능한 구조부터 파악하세요.",
+    action:"보장 구조 확인 방법 보기 →" },
+  { cls:"r-warn", tcls:"rt-warn",
+    title:"3개 해당 — 지금 확인이 필요한 단계입니다",
+    desc:"여러 조건이 겹치기 시작했습니다. 상품 이름보다 현재 상태에서 가능한 구조가 무엇인지 먼저 확인하세요.",
+    action:"지금 바로 문의하기 →" },
+  { cls:"r-danger", tcls:"rt-danger",
+    title:"4개 해당 — 오늘이 가장 늦지 않은 날입니다",
+    desc:"조건이 복합적으로 겹쳐 있습니다. 약 복용 여부와 수치를 정리해서 가능한 구조부터 확인하세요.",
+    action:"지금 바로 문의하기 →" },
+  { cls:"r-danger", tcls:"rt-danger",
+    title:"5개 전부 해당 — 지금 바로 확인하세요",
+    desc:"이미 여러 조건이 겹쳐 있습니다. 상품 비교보다 지금 내 상태에서 가능한 구조가 무엇인지가 먼저입니다.",
+    action:"지금 바로 문의하기 →" }
+];
+
+const labels = ["항목을 선택해주세요","아직 여유가 있습니다","슬슬 확인해보세요","지금 확인이 필요합니다","오늘이 늦지 않은 날","지금 바로 확인하세요"];
+
+let checked = new Set();
+const list = document.getElementById('ck-list');
+const pbar = document.getElementById('pbar');
+const pcnt = document.getElementById('pcnt');
+const plabel = document.getElementById('plabel');
+const resBox = document.getElementById('result-box');
+const rTitle = document.getElementById('r-title');
+const rDesc  = document.getElementById('r-desc');
+const rAction= document.getElementById('r-action');
+const resetBtn = document.getElementById('reset-btn');
+
+items.forEach((item, i) => {
+  const el = document.createElement('div');
+  el.className = 'ck-item';
+  el.innerHTML = `
+    <div class="ck-box">
+      <svg class="ck-chk" viewBox="0 0 11 11" fill="none"
+           stroke="#ffffff" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1.5,5.5 4.5,8.5 9.5,2.5"/>
+      </svg>
+    </div>
+    <div class="ck-content">
+      <div class="ck-label">${item.t}</div>
+      <div class="ck-meta">${item.m}</div>
+    </div>`;
+  el.addEventListener('click', () => {
+    el.classList.toggle('on');
+    if (checked.has(i)) checked.delete(i); else checked.add(i);
+    update();
+  });
+  list.appendChild(el);
+});
+
+function update() {
+  const n = checked.size;
+  pcnt.textContent = n;
+  pbar.style.width = (n / 5 * 100) + '%';
+  plabel.textContent = labels[n];
+
+  const r = results[n];
+  resBox.className = 'result-box show ' + r.cls;
+  rTitle.className = 'result-title ' + r.tcls;
+  rTitle.textContent = r.title;
+  rDesc.textContent  = r.desc;
+  rAction.textContent = r.action;
+  resetBtn.style.display = 'block';
+}
+
+function resetAll() {
+  checked.clear();
+  document.querySelectorAll('.ck-item').forEach(el => el.classList.remove('on'));
+  pcnt.textContent = '0';
+  pbar.style.width = '0%';
+  plabel.textContent = '항목을 선택해주세요';
+  resBox.className = 'result-box';
+  resetBtn.style.display = 'none';
+}
+</script>
+</body>
+</html>
